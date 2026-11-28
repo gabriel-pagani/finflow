@@ -9,7 +9,7 @@ django-reversion==6.5.2
 qrcode==8.2
 gunicorn==27.0.1
 openai==3.55.0
-packaging==26.3
+packaging==26.4
 psycopg2==2.9.13
 pycparser==3.12
 redis==8.1.0
