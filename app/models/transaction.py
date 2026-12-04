@@ -77,7 +77,7 @@ class Transaction(models.Model):
         return f'{self.category_display} ({format_to_money(self.value)})'
 
     class Meta:
-        ordering = ['-effective_at', '-id']
+        ordering = ['-effective_at', '-occurred_at', '-id']
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(value__gte=Decimal('0.01')),
