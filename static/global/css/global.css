@@ -234,6 +234,12 @@ button.secondary {
     font-size: 12px;
 }
 
+.icon-button .icon {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
 .icon-button.danger {
     background: var(--outcome);
     border-color: var(--outcome);
