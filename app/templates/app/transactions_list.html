@@ -90,6 +90,7 @@
                                     <button type="button" class="icon-button danger" data-row-delete title="Remover transferência" aria-label="Remover transferência"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                 {% endif %}
                             {% else %}
+                                <button type="button" class="icon-button" data-row-duplicate title="Duplicar" aria-label="Duplicar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></button>
                                 <button type="button" class="icon-button" title="Editar" aria-label="Editar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg></button>
                                 <button type="button" class="icon-button danger" data-row-delete title="Remover" aria-label="Remover"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                             {% endif %}
@@ -149,7 +150,7 @@
     {% url 'app:transaction_create' as transaction_url %}
     {% url 'app:installment_create' as installment_url %}
     {% url 'app:transfer_create' as transfer_url %}
-    {% include 'app/form_modal.html' with kind='transaction' title='Nova Transação' action=transaction_url form=form deletable=True duplicable=True %}
+    {% include 'app/form_modal.html' with kind='transaction' title='Nova Transação' action=transaction_url form=form deletable=True %}
     {% include 'app/form_modal.html' with kind='installment' title='Novo Parcelamento' action=installment_url form=installment_form deletable=False %}
     {% include 'app/form_modal.html' with kind='transfer' title='Nova Transferência' action=transfer_url form=transfer_form deletable=False %}
 

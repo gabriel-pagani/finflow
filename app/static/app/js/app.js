@@ -549,7 +549,6 @@ function setupRecordCrud(root) {
     const form = modal.querySelector('[data-modal-form]');
     const title = modal.querySelector('[data-modal-title]');
     const modalDelete = modal.querySelector('[data-modal-delete]');
-    const modalDuplicate = modal.querySelector('[data-modal-duplicate]');
     const deleteForm = deleteModal.querySelector('[data-delete-form]');
     const deleteLabel = deleteModal.querySelector('[data-delete-label]');
     const deleteWarning = deleteModal.querySelector('[data-delete-warning]');
@@ -584,7 +583,6 @@ function setupRecordCrud(root) {
         delete form.dataset.accountLocked;
         editingRow = null;
         if (modalDelete) modalDelete.hidden = true;
-        if (modalDuplicate) modalDuplicate.hidden = true;
         form.dispatchEvent(new Event(SYNC_OPTIONS));
         modal.showModal();
     }
@@ -597,7 +595,6 @@ function setupRecordCrud(root) {
         if ('accountLocked' in row.dataset) form.dataset.accountLocked = '';
         else delete form.dataset.accountLocked;
         if (modalDelete) modalDelete.hidden = false;
-        if (modalDuplicate) modalDuplicate.hidden = false;
         fill(row.dataset);
         form.dispatchEvent(new Event(SYNC_OPTIONS));
         modal.showModal();
@@ -638,20 +635,12 @@ function setupRecordCrud(root) {
         });
     }
 
-    // Duplicar: o mesmo modal passa a criar, sem o reset do openCreate, para o
-    // novo registro sair com os valores que estão na tela. O original fica
-    // como estava no banco.
-    if (modalDuplicate) {
-        modalDuplicate.addEventListener('click', () => {
-            form.action = createUrl;
-            title.textContent = createTitle;
-            delete form.dataset.editing;
-            delete form.dataset.accountLocked;
-            editingRow = null;
-            if (modalDelete) modalDelete.hidden = true;
-            modalDuplicate.hidden = true;
-            form.dispatchEvent(new Event(SYNC_OPTIONS));
-        });
+    // Duplicar abre a criação já preenchida com a linha. Não passa pela
+    // edição: ali, salvar sem trocar de modo gravaria por cima da original.
+    function openDuplicate(row) {
+        openCreate();
+        fill(row.dataset);
+        form.dispatchEvent(new Event(SYNC_OPTIONS));
     }
 
     setupNewButton(kind, openCreate);
@@ -672,10 +661,21 @@ function setupRecordCrud(root) {
 
         if (!row.hasAttribute('data-editable')) return;
 
+        const duplicate = row.querySelector('[data-row-duplicate]');
+        if (duplicate) {
+            duplicate.addEventListener('click', (event) => {
+                event.stopPropagation();
+                openDuplicate(row);
+            });
+        }
+
         row.addEventListener('click', () => openEdit(row));
 
         // Teclado: a linha é focável, então Enter e Espaço abrem a edição.
+        // Só na própria linha: Enter num botão dela subiria até aqui, e o
+        // preventDefault trocaria a ação do botão pela edição.
         row.addEventListener('keydown', (event) => {
+            if (event.target !== row) return;
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 openEdit(row);

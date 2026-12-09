@@ -40,16 +40,12 @@ def test_paginas_renderizam(logged, route, card, category, transfer_in_rule):
     assert response.status_code == 200, response.content[:500]
 
 
-def test_so_o_modal_de_transacao_oferece_duplicar(logged, card):
-    assert 'data-modal-duplicate' in logged.get(reverse('app:transactions_list')).content.decode()
-    assert 'data-modal-duplicate' not in logged.get(reverse('app:cards_list')).content.decode()
-
-
 def test_acoes_da_linha_sao_icones_com_nome_acessivel(logged, debit_rule, make_transaction):
     make_transaction().save()
     html = logged.get(reverse('app:transactions_list'), PERIODO).content.decode()
     assert 'aria-label="Editar"><svg' in html
     assert 'aria-label="Remover"><svg' in html
+    assert 'data-row-duplicate title="Duplicar" aria-label="Duplicar"><svg' in html
 
 
 def test_login_renderiza(client):

@@ -70,7 +70,7 @@ def test_menu_so_mostra_open_finance_com_conexao(logged, user, syncs):
 
 
 def test_lancamento_nao_oferece_duplicar(logged, connection, syncs):
-    assert 'data-modal-duplicate' not in logged.get(reverse('app:open_finance')).content.decode()
+    assert 'data-row-duplicate' not in logged.get(reverse('app:open_finance')).content.decode()
 
 
 def test_menu_destaca_open_finance_na_pagina(logged, connection, syncs):
