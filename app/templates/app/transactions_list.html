@@ -149,7 +149,7 @@
     {% url 'app:transaction_create' as transaction_url %}
     {% url 'app:installment_create' as installment_url %}
     {% url 'app:transfer_create' as transfer_url %}
-    {% include 'app/form_modal.html' with kind='transaction' title='Nova Transação' action=transaction_url form=form deletable=True %}
+    {% include 'app/form_modal.html' with kind='transaction' title='Nova Transação' action=transaction_url form=form deletable=True duplicable=True %}
     {% include 'app/form_modal.html' with kind='installment' title='Novo Parcelamento' action=installment_url form=installment_form deletable=False %}
     {% include 'app/form_modal.html' with kind='transfer' title='Nova Transferência' action=transfer_url form=transfer_form deletable=False %}
 

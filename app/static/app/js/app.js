@@ -549,6 +549,7 @@ function setupRecordCrud(root) {
     const form = modal.querySelector('[data-modal-form]');
     const title = modal.querySelector('[data-modal-title]');
     const modalDelete = modal.querySelector('[data-modal-delete]');
+    const modalDuplicate = modal.querySelector('[data-modal-duplicate]');
     const deleteForm = deleteModal.querySelector('[data-delete-form]');
     const deleteLabel = deleteModal.querySelector('[data-delete-label]');
     const deleteWarning = deleteModal.querySelector('[data-delete-warning]');
@@ -583,6 +584,7 @@ function setupRecordCrud(root) {
         delete form.dataset.accountLocked;
         editingRow = null;
         if (modalDelete) modalDelete.hidden = true;
+        if (modalDuplicate) modalDuplicate.hidden = true;
         form.dispatchEvent(new Event(SYNC_OPTIONS));
         modal.showModal();
     }
@@ -595,6 +597,7 @@ function setupRecordCrud(root) {
         if ('accountLocked' in row.dataset) form.dataset.accountLocked = '';
         else delete form.dataset.accountLocked;
         if (modalDelete) modalDelete.hidden = false;
+        if (modalDuplicate) modalDuplicate.hidden = false;
         fill(row.dataset);
         form.dispatchEvent(new Event(SYNC_OPTIONS));
         modal.showModal();
@@ -632,6 +635,22 @@ function setupRecordCrud(root) {
             const row = editingRow;
             modal.close();
             openDelete(row);
+        });
+    }
+
+    // Duplicar: o mesmo modal passa a criar, sem o reset do openCreate, para o
+    // novo registro sair com os valores que estão na tela. O original fica
+    // como estava no banco.
+    if (modalDuplicate) {
+        modalDuplicate.addEventListener('click', () => {
+            form.action = createUrl;
+            title.textContent = createTitle;
+            delete form.dataset.editing;
+            delete form.dataset.accountLocked;
+            editingRow = null;
+            if (modalDelete) modalDelete.hidden = true;
+            modalDuplicate.hidden = true;
+            form.dispatchEvent(new Event(SYNC_OPTIONS));
         });
     }
 

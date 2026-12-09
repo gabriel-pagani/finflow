@@ -69,6 +69,10 @@ def test_menu_so_mostra_open_finance_com_conexao(logged, user, syncs):
     assert reverse('app:open_finance') in logged.get(reverse('app:overview')).content.decode()
 
 
+def test_lancamento_nao_oferece_duplicar(logged, connection, syncs):
+    assert 'data-modal-duplicate' not in logged.get(reverse('app:open_finance')).content.decode()
+
+
 def test_menu_destaca_open_finance_na_pagina(logged, connection, syncs):
     html = logged.get(reverse('app:open_finance')).content.decode()
     assert f'href="{reverse("app:open_finance")}" class="active"' in html

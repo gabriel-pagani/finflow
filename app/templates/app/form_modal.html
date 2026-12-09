@@ -5,6 +5,7 @@ Modal de formulário, compartilhado pelos três tipos de transação. Recebe:
   action     URL do POST (a de transação é trocada pelo JS ao abrir em edição)
   form       formulário a renderizar
   deletable  mostra o botão Excluir, escondido até o modal abrir em edição
+  duplicable mostra o botão Duplicar, que reabre a edição como criação já preenchida
   submit     texto do botão de envio (padrão: Salvar)
 
 O tipo vai em data-modal="{{ kind }}" em vez de um data-attribute próprio por
@@ -36,6 +37,9 @@ de atributo interpolado sairia como texto.
             {% endcomment %}
             {% if deletable %}
                 <button type="button" class="danger modal-action-delete" data-modal-delete hidden>Excluir</button>
+            {% endif %}
+            {% if duplicable %}
+                <button type="button" class="secondary" data-modal-duplicate hidden>Duplicar</button>
             {% endif %}
             <button type="button" class="secondary" data-modal-close>Cancelar</button>
             <button type="submit">{{ submit|default:'Salvar' }}</button>
