@@ -6,7 +6,7 @@ Django==6.1.4
 django-axes==9.1.0
 django-otp==1.7.5
 django-reversion==6.5.2
-qrcode==8.2
+qrcode==8.3
 gunicorn==27.0.1
 openai==3.62.2
 packaging==26.4
