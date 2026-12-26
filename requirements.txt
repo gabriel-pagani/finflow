@@ -3,7 +3,7 @@ argon2-cffi-bindings==26.2.0
 asgiref==3.14.0
 cffi==2.1.1
 Django==6.1.4
-django-axes==9.1.0
+django-axes==9.1.1
 django-otp==1.8.1
 django-reversion==6.5.2
 qrcode==8.3
