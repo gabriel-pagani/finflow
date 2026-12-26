@@ -212,7 +212,7 @@ services:
     logging: *logging
 
   cloudflare:
-    image: cloudflare/cloudflared:2026.12.1
+    image: cloudflare/cloudflared:2026.12.2
     command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN=${CLOUDFLARE_TOKEN}
